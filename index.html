@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paradaya PM Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, easy on the eyes for long study sessions; short text, big actions.
    IDEA: a quiet paper notebook: each module is a page you work through.
    PICTURE: the working module itself; a soft hills mark in the sidebar.
-   COLOUR and TYPE: warm off-white paper and soft charcoal ink (no pure white or black), muted green for "done"; Inter, open spacing.
+   COLOUR and TYPE: warm off-white paper and soft charcoal ink (no pure white or black), muted green for "done"; Inter Tight with relaxed spacing.
    LAYOUT: light sidebar of modules in the same tone family, one focused column of step cards. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f5f0,#1c1d1f);--panel:light-dark(#fdfcf9,#232427);--soft:light-dark(#efece5,#2a2b2e);
@@ -20,9 +20,9 @@
 --ok:light-dark(#3e7d5a,#82b896);--bad:light-dark(#a8473b,#e0907f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Inter Tight",system-ui,sans-serif;letter-spacing:.005em;overflow-x:clip}
 h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,4vw,42px);line-height:1.15;letter-spacing:-.02em}h2{font-size:25px;line-height:1.2;letter-spacing:-.015em}h3{font-size:18px;line-height:1.35}
+h1{font-size:clamp(32px,4vw,42px);line-height:1.15;letter-spacing:-.015em}h2{font-size:25px;line-height:1.2;letter-spacing:-.01em}h3{font-size:18px;line-height:1.35}
 button,textarea,input{font:inherit}
 .app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
 nav{background:var(--side);color:var(--ink);border-right:1px solid var(--line);padding:22px 14px 28px;position:sticky;top:0;height:100vh;overflow-y:auto}
