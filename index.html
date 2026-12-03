@@ -79,8 +79,36 @@ th{font-size:13px;color:var(--mute);font-weight:500}td.d{white-space:nowrap;colo
 .mcard.why{background:var(--side);color:#fff;border-color:transparent;padding:24px 26px}.mcard.why .n,.mcard.why p{color:rgba(255,255,255,.64)}
 .mcard.why .btn.sun{background:#fff;color:#050505;margin-top:6px}
 .menu{display:none}
+.lab{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:16px 0 6px}.card>.lab:first-child{margin-top:0}
+.sub-card{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}.two textarea{min-height:84px}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:13px}
+select,input[type=date],input[type=number]{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px;max-width:100%}
+input[type=date]{width:100%}input[type=number]{width:88px;margin:0 6px}
+select:focus,input[type=date]:focus,input[type=number]:focus{outline:none;box-shadow:0 0 0 3px light-dark(rgba(27,27,27,.16),rgba(255,255,255,.28))}
+.inl{display:inline-flex;align-items:center;font-size:14px;color:var(--mute)}
+.chal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:12px 0}
+.chalb{text-align:left;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px;font:inherit}
+.chalb:hover{background:var(--soft)}.chalb b{font-weight:500}.chalb span{font-size:13px;color:var(--mute);line-height:1.4}
+.hist{display:flex;justify-content:space-between;gap:4px 12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 2px;cursor:pointer;min-height:44px;flex-wrap:wrap;font:inherit}
+.qual{list-style:none;padding:0;margin:10px 0 0;columns:2;column-gap:24px;font-size:15px}.qual li{color:var(--mute);margin-bottom:6px;break-inside:avoid}.qual li.y{color:var(--ink)}
+.warn{color:var(--bad);font-size:14px}
+ol.steps{margin:.5em 0 0;padding-left:1.2em}ol.steps li{margin:.35em 0}
+.fab{position:fixed;right:20px;bottom:20px;z-index:20;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+#chat{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(460px,100vw);background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:30;transform:translateX(100%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:-12px 0 40px rgba(0,0,0,.14)}
+#chat.open{transform:none;visibility:visible}
+.ch-head{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ch-sel{display:flex;gap:6px;flex-wrap:wrap;width:100%}.ch-sel select{flex:1 1 140px;min-height:40px;padding:6px 12px}
+.ch-ctx{font-size:13px;color:var(--mute);padding:8px 16px;border-bottom:1px solid var(--line)}
+.ch-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:var(--pri);color:var(--priInk);border-bottom-right-radius:6px}
+.msg.a{align-self:flex-start;background:var(--soft);border-bottom-left-radius:6px}
+.ch-foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-end}
+.ch-foot textarea{min-height:48px;max-height:160px;border-radius:18px}
+@media(prefers-reduced-motion:reduce){#chat{transition:none}}
 @media(max-width:820px){.app{grid-template-columns:1fr}nav{position:static;height:auto;display:none}nav.open{display:block}.menu{display:inline-flex}.how{margin-left:0}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.min{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.min{display:none}.two{grid-template-columns:minmax(0,1fr)}.qual{columns:1}.fab{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
 </head>
@@ -89,12 +117,19 @@ th{font-size:13px;color:var(--mute);font-weight:500}td.d{white-space:nowrap;colo
 <nav id="nav"></nav>
 <main id="main"><p>Loading your academy…</p></main>
 </div>
+<button class="btn fab" id="fab">Ask Claude</button>
+<aside id="chat" aria-label="Claude chat"></aside>
 <script src="modules.js"></script>
+<script src="prompts.js"></script>
 <script>
 {
 const MODULES=window.PPA_MODULES||[];
 
-const S={answers:{},quiz:{},ach:[],tab:"steps",qi:0,qpick:null,qscore:0,dbok:false};
+const P=window.PPA_PROMPTS||{BASE:"",PRODUCT:"",MODES:{general:{label:"Open chat",hint:"",prompt:""}},PERSONAS:["a realistic buyer"],OPENER:"Challenge this decision."};
+const STATUS=[["open","Open"],["testing","Testing"],["decided","Decided"],["revisited","Revisited"]];
+const ASTAT=[["untested","Untested"],["confirmed","Confirmed"],["rejected","Rejected"],["unclear","Unclear"]];
+const S={answers:{},quiz:{},ach:[],dec:{},chats:{},tab:"steps",qi:0,qpick:null,qscore:0,dbok:false};
+const C={open:false,id:null,mode:"general",persona:0,busy:false,ctrl:null,err:""};
 let db=null,sample=null;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -104,13 +139,15 @@ const prog=m=>m.locked?0:m.steps.filter((s,i)=>S.answers[key(m,i)]?.done).length
 const quizPassed=m=>(S.quiz[m.id]?.best||0)>=4;
 const modDone=m=>!m.locked&&prog(m)===1&&quizPassed(m);
 
+const LOCAL={answers:()=>S.answers,quiz:()=>S.quiz,decisions:()=>S.dec,chats:()=>S.chats};
+async function delDoc(col,id){if(db){try{await db.collection(col).doc(id).delete()}catch(e){}}else local(col,LOCAL[col]())}
 function local(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem("ppa_"+k)||"null");localStorage.setItem("ppa_"+k,JSON.stringify(v))}catch(e){return null}}
 
 const timers={},busy={},queued={};
 function save(col,id,data,delay=700){
   clearTimeout(timers[col+id]);
   timers[col+id]=setTimeout(async()=>{
-    if(!db){local(col,col==="answers"?S.answers:S.quiz);flash("Saved on this device");return}
+    if(!db){local(col,LOCAL[col]());flash("Saved on this device");return}
     if(busy[col+id]){queued[col+id]=data;return}
     busy[col+id]=true;
     try{await db.collection(col).doc(id).set(data);flash("Saved")}catch(e){flash("Couldn't save, retrying…");queued[col+id]=data}
@@ -126,6 +163,164 @@ async function addAch(what,skill,proof){
   else{S.ach.unshift({id:"a"+a.at,...a});local("ach",S.ach);render()}
 }
 
+
+// ---------- Decision Room ----------
+const newDec=()=>({title:"",why:"",options:[{name:"",pros:"",cons:""},{name:"",pros:"",cons:""}],assumptions:[{text:"",conf:50,test:"",status:"untested"}],evidence:"",chosen:"",reasoning:"",changeMind:"",revisit:"",status:"open",created:Date.now(),at:Date.now()});
+function normDec(x){const b=newDec(),o={...b,...(x||{})};
+  o.options=(Array.isArray(o.options)?o.options:[]).map(v=>({name:"",pros:"",cons:"",...v}));
+  o.assumptions=(Array.isArray(o.assumptions)?o.assumptions:[]).map(v=>({text:"",conf:50,test:"",status:"untested",...v}));
+  for(const k of ["title","why","evidence","chosen","reasoning","changeMind","revisit","status"])o[k]=String(o[k]??"");
+  return o}
+const stLabel=s=>(STATUS.find(x=>x[0]===s)||STATUS[0])[1];
+const modeLabel=k=>P.MODES[k]?.label||k;
+const shortP=i=>{const s=P.PERSONAS[i]||"";return s.length>46?s.slice(0,44)+"…":s};
+const dayOf=ts=>{const d=new Date(ts||0);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const isDecRoute=h=>!!S.dec[h]||/^d\d+$/.test(h);
+
+function checks(id,d){
+  const named=d.options.filter(o=>o.name.trim());
+  return [
+    ["The question is clear",d.title.trim().length>10],
+    ["Why it matters now",!!d.why.trim()],
+    ["At least 2 real options",named.length>=2],
+    ["Every option has pros and cons",named.length>=2&&named.every(o=>o.pros.trim()&&o.cons.trim())],
+    ["2+ assumptions, each with a test",d.assumptions.filter(a=>a.text.trim()&&a.test.trim()).length>=2],
+    ["Evidence written down",!!d.evidence.trim()],
+    ["Challenged by Claude",Object.values(S.chats).some(c=>c.decisionId===id&&(c.messages||[]).length>1)],
+    ["What would change my mind",!!d.changeMind.trim()],
+    ["Revisit date set",!!d.revisit]]}
+
+function qualityHTML(id,d){
+  const ck=checks(id,d),ok=ck.filter(c=>c[1]).length;
+  return `<h3>Decision quality</h3><p class="meta">${ok} of ${ck.length} checks</p><ul class="qual">${ck.map(c=>`<li class="${c[1]?"y":""}">${c[1]?"✓":"○"} ${esc(c[0])}</li>`).join("")}</ul>
+  ${d.status==="decided"&&ok<ck.length?`<p class="warn">Marked decided with ${ck.length-ok} gap${ck.length-ok>1?"s":""}. That's allowed, but name the risk you're accepting in "Why this option".</p>`:""}`}
+
+function decText(d){
+  const L=[`Question: ${d.title||"(not written)"}`,`Why it matters now: ${d.why||"(not written)"}`,"Options:"];
+  d.options.forEach((o,i)=>{if(o.name||o.pros||o.cons)L.push(`${i+1}. ${o.name||"(unnamed)"}\n   Pros: ${o.pros||"-"}\n   Cons: ${o.cons||"-"}`)});
+  L.push("Assumptions:");
+  d.assumptions.forEach(a=>{if(a.text)L.push(`- ${a.text} (confidence ${a.conf}%, status: ${a.status}, test: ${a.test||"none yet"})`)});
+  L.push(`Evidence so far: ${d.evidence||"(none written)"}`,`Chosen option: ${d.chosen||"(not chosen yet)"}`,`Reasoning: ${d.reasoning||"-"}`,`What would change my mind: ${d.changeMind||"(not written)"}`,`Revisit date: ${d.revisit||"-"}`,`Status: ${d.status}`);
+  return L.join("\n")}
+
+function chosenOpts(d){
+  const names=d.options.map(o=>o.name.trim()).filter(Boolean);
+  if(d.chosen&&!names.includes(d.chosen))names.push(d.chosen);
+  return `<option value="">Not chosen yet</option>`+names.map(n=>`<option value="${esc(n)}" ${d.chosen===n?"selected":""}>${esc(n)}</option>`).join("")}
+
+function decisionsView(){
+  const ds=Object.entries(S.dec).sort((a,b)=>(b[1].at||0)-(a[1].at||0)),t=today();
+  return `<div class="top"><div><h1>Decision Room</h1><div class="meta">Every product decision written down, challenged, tested and revisited.</div></div><button class="btn" id="newDec">New decision</button></div>
+  <div class="card why"><h3>How it works</h3><ol class="steps">
+  <li><b>Write it fully.</b> The question, at least 2 options, the assumptions behind them, and your evidence.</li>
+  <li><b>Challenge it.</b> Claude questions it, argues the other side, runs a pre-mortem, checks evidence and bias, or speaks as a real user.</li>
+  <li><b>Test the riskiest assumption.</b> Use your module work: interviews, data, prototypes.</li>
+  <li><b>Decide and set a revisit date.</b> Write what would change your mind, so you know when to look again.</li></ol></div>
+  ${ds.length?ds.map(([id,d])=>{const ck=checks(id,d),ok=ck.filter(c=>c[1]).length,due=d.revisit&&d.revisit<=t;
+    return `<a class="card mcard" href="#${esc(id)}"><div class="n">${esc(stLabel(d.status))} · quality ${ok}/${ck.length}${d.revisit?` · revisit ${esc(d.revisit)}${due?" (due)":""}`:""}</div><h3>${esc(d.title||"Untitled decision")}</h3>${d.chosen?`<p class="meta">Chosen: ${esc(d.chosen)}</p>`:""}</a>`}).join("")
+  :`<div class="card"><p class="meta">${db&&!S.dbok?"Loading your decisions…":"No decisions yet. Start with the one you're least sure about."}</p></div>`}`}
+
+function decisionView(id){
+  const d=S.dec[id];
+  if(!d)return `<h1>Decision not found</h1><p class="meta">${db&&!S.dbok?"Still loading…":"It may have been deleted."}</p><a class="btn ghost" href="#decisions">Back to Decision Room</a>`;
+  const ta=(f,ph,min=84)=>`<textarea data-df="${f}" placeholder="${esc(ph)}" style="min-height:${min}px">${esc(d[f])}</textarea>`;
+  const past=Object.entries(S.chats).filter(([,c])=>c.decisionId===id).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+  return `<div class="top"><div><a class="meta" href="#decisions" style="color:inherit">← Decision Room</a><h1 id="dH" style="margin-top:10px">${esc(d.title||"New decision")}</h1></div><span class="saved" id="saved"></span></div>
+  <div class="card"><label class="lab" for="dTitle">The decision, as a question</label><input type="text" id="dTitle" data-df="title" value="${esc(d.title)}" placeholder="e.g. Who is our primary user?">
+  <label class="lab">Why it matters now</label>${ta("why","What depends on this? What happens if you don't decide?",64)}</div>
+  <div class="card"><h3>Options</h3><p class="meta">At least 2. Include the opposite, or "do nothing".</p>
+  ${d.options.map((o,i)=>`<div class="sub-card"><div class="row" style="margin:0"><input type="text" data-dl="options|${i}|name" value="${esc(o.name)}" placeholder="Option ${i+1}" style="flex:1 1 200px"><button class="btn ghost sm" data-drm="options|${i}">Remove</button></div>
+    <div class="two"><textarea data-dl="options|${i}|pros" placeholder="Pros">${esc(o.pros)}</textarea><textarea data-dl="options|${i}|cons" placeholder="Cons">${esc(o.cons)}</textarea></div></div>`).join("")}
+  <button class="btn ghost" data-dadd="options">Add option</button></div>
+  <div class="card"><h3>Assumptions</h3><p class="meta">What must be true for your favourite option to work? How sure are you, and how will you test it?</p>
+  ${d.assumptions.map((a,i)=>`<div class="sub-card"><textarea data-dl="assumptions|${i}|text" placeholder="e.g. Buyers living in Serbia also struggle to trust listings" style="min-height:64px">${esc(a.text)}</textarea>
+    <div class="row"><label class="inl">Confidence<input type="number" min="0" max="100" step="5" data-dl="assumptions|${i}|conf" value="${esc(a.conf)}">%</label><select data-dl="assumptions|${i}|status" aria-label="Assumption status">${ASTAT.map(s=>`<option value="${s[0]}" ${a.status===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select><button class="btn ghost sm" data-drm="assumptions|${i}">Remove</button></div>
+    <input type="text" data-dl="assumptions|${i}|test" value="${esc(a.test)}" placeholder="How you'll test it, e.g. ask 5 local buyers what they did last time" style="margin-top:8px"></div>`).join("")}
+  <button class="btn ghost" data-dadd="assumptions">Add assumption</button></div>
+  <div class="card"><h3>Evidence</h3><p class="meta">What you've seen or measured: interview quotes, numbers, links. Not opinions.</p>${ta("evidence","e.g. 2 of 3 people I interviewed said…",110)}</div>
+  <div class="card"><h3>Challenge it</h3><p class="meta">Each one opens a conversation with Claude about this decision. Reply and push back.</p>
+    <div class="chal">${Object.entries(P.MODES).filter(([k])=>k!=="general").map(([k,mo])=>`<button class="chalb" data-chal="${k}" ${sample?"":"disabled"}><b>${esc(mo.label)}</b><span>${esc(mo.hint)}</span></button>`).join("")}</div>
+    <label class="lab" for="dPersona">Who speaks in the persona red team</label><select id="dPersona" style="width:100%">${P.PERSONAS.map((p,i)=>`<option value="${i}" ${C.persona===i?"selected":""}>${esc(p)}</option>`).join("")}</select>
+    ${past.length?`<p class="lab">Past challenges</p>${past.map(([cid,c])=>`<button class="hist" data-openchat="${esc(cid)}"><span>${esc(modeLabel(c.mode))}${c.mode==="persona"?": "+esc(shortP(c.persona)):""}</span><span class="meta" style="margin:0">${esc(dayOf(c.at))} · ${Math.ceil((c.messages||[]).length/2)} turns</span></button>`).join("")}`:""}
+    ${sample?"":`<p class="meta">Challenges work when this page is opened on claude.ai.</p>`}</div>
+  <div class="card"><h3>Decision</h3>
+    <label class="lab" for="dChosen">Chosen option</label><select id="dChosen" data-df="chosen" style="width:100%">${chosenOpts(d)}</select>
+    <label class="lab">Why this option</label>${ta("reasoning","The 2 or 3 reasons that decided it, and the risk you accept")}
+    <label class="lab">What would change my mind</label>${ta("changeMind","e.g. If fewer than 3 of 10 local buyers say listings are hard to trust",64)}
+    <div class="two"><div><label class="lab" for="dRev">Revisit on</label><input type="date" id="dRev" data-df="revisit" value="${esc(d.revisit)}"></div><div><label class="lab" for="dStat">Status</label><select id="dStat" data-df="status" style="width:100%">${STATUS.map(s=>`<option value="${s[0]}" ${d.status===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select></div></div></div>
+  <div class="card" id="dq">${qualityHTML(id,d)}</div>
+  <div class="row"><button class="btn ghost" id="delDec">Delete decision</button></div>`}
+
+// ---------- Claude chat ----------
+function curCtx(){const h=location.hash.slice(1);return {decisionId:S.dec[h]?h:null,module:MODULES.some(m=>m.id===h&&!m.locked)?h:null}}
+function newChat(o){const id="c"+Date.now();S.chats[id]={title:"",mode:o.mode||"general",persona:o.persona??C.persona,decisionId:o.decisionId||null,module:o.module||null,messages:[],created:Date.now(),at:Date.now()};return id}
+function startChat(o){C.id=newChat({...curCtx(),...o});C.mode=S.chats[C.id].mode;C.open=true;C.err="";renderChat();if(o.send)send(o.send);else focusIn()}
+function openChat(id){C.open=true;C.err="";if(id&&S.chats[id]){C.id=id;C.mode=S.chats[id].mode}renderChat();focusIn()}
+function focusIn(){const i=$("#cIn");if(i&&!i.disabled)setTimeout(()=>i.focus(),50)}
+
+function ctxText(c){
+  const out=[],d=c.decisionId&&S.dec[c.decisionId];
+  if(d)out.push("THE DECISION WE ARE DISCUSSING:\n"+decText(d));
+  const m=c.module&&MODULES.find(x=>x.id===c.module);
+  if(m&&!m.locked){let w=m.steps.map((s,i)=>{const a=S.answers[key(m,i)];return a?.text?`Step ${i+1} (${s.t})${a.done?" [done]":""}: ${a.text}`:""}).filter(Boolean).join("\n\n");
+    if(w.length>5000)w=w.slice(0,5000)+"…";
+    out.push(`MODULE SHE IS STUDYING: ${m.n}. ${m.title}\nWhat the module produces: ${m.artifact}\nHer work so far:\n${w||"(nothing written yet)"}`)}
+  const others=Object.entries(S.dec).filter(([id])=>id!==c.decisionId).slice(0,15).map(([,x])=>`- ${x.title||"Untitled"} [${x.status}]${x.chosen?" chosen: "+x.chosen:""}`);
+  if(others.length)out.push("HER OTHER PRODUCT DECISIONS:\n"+others.join("\n"));
+  return out.join("\n\n")||"(no extra context)"}
+
+function buildInput(c){
+  const mo=P.MODES[c.mode]||P.MODES.general;
+  const sys=[P.BASE,P.PRODUCT,(mo.prompt||"").replace("{persona}",P.PERSONAS[c.persona]||"a realistic buyer"),`Context from her app (today is ${today()}):\n${ctxText(c)}`].join("\n\n");
+  const msgs=c.messages.filter(m=>m.content).slice(-30).map(m=>({role:m.role,content:m.content}));
+  while(msgs.length&&msgs[0].role!=="user")msgs.shift();
+  if(msgs.length)msgs[0]={role:"user",content:sys+"\n\n---\n\nTijana: "+msgs[0].content};
+  return msgs}
+
+function renderChat(){
+  const el=$("#chat");el.classList.toggle("open",C.open);$("#fab").hidden=C.open;
+  if(!C.open)return;
+  const draft=$("#cIn")?.value||"";
+  const c=S.chats[C.id],mode=c?c.mode:C.mode,ctx=c||curCtx(),locked=!!(c&&c.messages.length);
+  const bits=[];if(ctx.decisionId&&S.dec[ctx.decisionId])bits.push("Decision: "+(S.dec[ctx.decisionId].title||"Untitled"));
+  if(ctx.module){const m=MODULES.find(x=>x.id===ctx.module);if(m)bits.push(`Module ${m.n}: ${m.title}`)}
+  const hist=Object.entries(S.chats).filter(([,x])=>(x.messages||[]).length).sort((a,b)=>(b[1].at||0)-(a[1].at||0)).slice(0,50);
+  el.innerHTML=`<div class="ch-head"><h3 style="flex:1">Claude</h3><button class="btn ghost sm" id="cNew">New</button><button class="btn ghost sm" id="cClose">Close</button>
+    <div class="ch-sel"><select id="cMode" aria-label="Mode" ${locked?"disabled":""}>${Object.entries(P.MODES).map(([k,mo])=>`<option value="${k}" ${mode===k?"selected":""}>${esc(mo.label)}</option>`).join("")}</select>
+    ${mode==="persona"?`<select id="cPersona" aria-label="Persona" ${locked?"disabled":""}>${P.PERSONAS.map((p,i)=>`<option value="${i}" ${(c?c.persona:C.persona)===i?"selected":""}>${esc(shortP(i))}</option>`).join("")}</select>`:""}
+    <select id="cHist" aria-label="Past conversations"><option value="">Past conversations (${hist.length})</option>${hist.map(([id,x])=>`<option value="${esc(id)}" ${id===C.id?"selected":""}>${esc(dayOf(x.at))} · ${esc(x.title||modeLabel(x.mode))}</option>`).join("")}</select></div></div>
+    <div class="ch-ctx">${esc(P.MODES[mode]?.hint||"")}${bits.length?"<br>Sees: "+bits.map(esc).join(" · "):""}</div>
+    <div class="ch-msgs" id="cMsgs">${c&&c.messages.length?c.messages.map((m,i)=>`<div class="msg ${m.role==="user"?"u":"a"}" data-mi="${i}">${esc(m.content||(C.busy&&i===c.messages.length-1?"Thinking…":""))}</div>`).join("")
+      :`<p class="meta">${sample?"Ask anything, or describe a decision you're unsure about. Claude sees the module or decision you have open.":"Claude chat works when this page is opened on claude.ai while signed in."}</p>`}${C.err?`<p class="warn">${esc(C.err)}</p>`:""}</div>
+    <div class="ch-foot"><textarea id="cIn" placeholder="Write to Claude… Enter sends, Shift+Enter adds a line" aria-label="Message" ${sample?"":"disabled"}></textarea>${C.busy?`<button class="btn" id="cStop">Stop</button>`:`<button class="btn" id="cSend" ${sample?"":"disabled"}>Send</button>`}</div>`;
+  $("#cIn").value=draft;const ms=$("#cMsgs");ms.scrollTop=ms.scrollHeight}
+
+async function send(text){
+  text=(text||"").trim();if(!text||C.busy||!sample)return;
+  if(!C.id||!S.chats[C.id])C.id=newChat({...curCtx(),mode:C.mode,persona:C.persona});
+  const cid=C.id,c=S.chats[cid];
+  if(!c.title)c.title=(c.decisionId&&text===P.OPENER?`${modeLabel(c.mode)}: ${S.dec[c.decisionId]?.title||"decision"}`:text).slice(0,70);
+  c.messages.push({role:"user",content:text});
+  const ph={role:"assistant",content:""};c.messages.push(ph);
+  C.busy=true;C.err="";C.ctrl=new AbortController();
+  const inp=$("#cIn");if(inp)inp.value="";
+  renderChat();
+  const idx=c.messages.length-1;
+  try{
+    const r=await sample(buildInput(c),{modelTier:"default",cache:false,signal:C.ctrl.signal,onText:({text})=>{ph.content=text;if(C.id!==cid)return;const b=document.querySelector(`#cMsgs [data-mi="${idx}"]`);if(b){b.textContent=text;const ms=$("#cMsgs");ms.scrollTop=ms.scrollHeight}}});
+    ph.content=(r.text||ph.content)+(r.truncated?"\n\n(Cut off. Say \"continue\" for the rest.)":"");
+  }catch(err){
+    const stopped=C.ctrl.signal.aborted;
+    if(!ph.content&&err?.text)ph.content=err.text;
+    if(ph.content){if(stopped)ph.content+="\n\n(stopped)"}
+    else{c.messages.splice(-2,2);const i2=$("#cIn");if(i2&&!i2.value)i2.value=text}
+    C.err=stopped?"":err?.code==="rate_limited"?"Too many requests. Wait a minute and try again.":err?.code==="not_granted"?"Claude access wasn't allowed for this page.":"Claude didn't answer. Try again.";
+  }
+  C.busy=false;C.ctrl=null;
+  if(c.messages.length){c.at=Date.now();save("chats",cid,c,0)}
+  renderChat();
+  if(S.dec[location.hash.slice(1)]&&c.decisionId===location.hash.slice(1))render()}
+
 function nav(){
   const cur=location.hash.slice(1)||"home";let g="",h="";
   for(const m of MODULES){
@@ -136,7 +331,8 @@ function nav(){
   $("#nav").innerHTML=`<a href="#home" class="brand" style="padding:0 8px">Paradaya<br>PM Academy</a><div class="sub">Learn by doing, on your own product</div>
   <svg class="hills" viewBox="0 0 250 56" preserveAspectRatio="none" aria-hidden="true"><circle cx="196" cy="18" r="10" fill="#fff" fill-opacity=".9"/><path d="M0 44 Q50 18 105 38 T250 30 V56 H0Z" fill="#fff" fill-opacity=".12"/><path d="M0 50 Q70 32 140 48 T250 44 V56 H0Z" fill="#fff" fill-opacity=".22"/><rect x="58" y="30" width="16" height="12" fill="#fff" fill-opacity=".85"/><path d="M55 31 L66 22 L77 31Z" fill="#fff"/></svg>
   <a href="#home" class="${cur==="home"?"on":""}"><span class="dot">⌂</span>Overview</a>
-  <a href="#achievements" class="${cur==="achievements"?"on":""}"><span class="dot">★</span>Achievements <span style="margin-left:auto;opacity:.7">${S.ach.length}</span></a>${h}`;
+  <a href="#achievements" class="${cur==="achievements"?"on":""}"><span class="dot">★</span>Achievements <span style="margin-left:auto;opacity:.7">${S.ach.length}</span></a>
+  <a href="#decisions" class="${cur==="decisions"||isDecRoute(cur)?"on":""}"><span class="dot">?</span>Decision Room <span style="margin-left:auto;opacity:.7">${Object.keys(S.dec).length}</span></a>${h}`;
 }
 
 function home(){
@@ -145,6 +341,8 @@ function home(){
   return `<div class="top"><div><h1>Your PM academy</h1><div class="meta">${done} of ${MODULES.length} modules done · ${S.ach.length} achievements</div></div></div>
   ${S.dbok?"":`<div class="banner">Your work is saved in this browser only right now. Open this page from claude.ai while signed in to save it to your account.</div>`}
   ${next?`<a class="card mcard why" href="#${next.id}"><div class="n">Continue</div><h2>${next.n}. ${esc(next.title)}</h2><p>${Math.round(prog(next)*100)}% of steps done${quizPassed(next)?" · quiz passed":""}</p><span class="btn sun">Open module</span></a>`:""}
+  ${(()=>{const dl=Object.values(S.dec),open=dl.filter(d=>d.status==="open"||d.status==="testing").length,due=dl.filter(d=>d.revisit&&d.revisit<=today()).length;
+    return `<a class="card mcard" href="#decisions"><div class="n">Decision Room</div><h3>${dl.length} decision${dl.length===1?"":"s"} · ${open} still open${due?` · ${due} due for revisit`:""}</h3><p class="meta">Write each product decision down and let Claude challenge it.</p></a>`})()}
   <h3 style="margin:22px 0 10px">All modules</h3>
   <div class="grid">${MODULES.map(m=>`<a class="card mcard" href="#${m.id}"><div class="n">${esc(m.group)} · ${m.n}</div><h3>${esc(m.title)}</h3><p class="meta">${esc(m.artifact)}</p>${m.locked?`<p class="meta">🔒 Unlocks next: tell Claude "next module"</p>`:`<div class="meta">${Math.round(prog(m)*100)}% ${modDone(m)?"· ✓ done":""}</div>`}</a>`).join("")}</div>`;
 }
@@ -161,7 +359,7 @@ function stepsView(m){
     <textarea data-ans="${k}" placeholder="${esc(s.ph||"")}">${esc(a.text||"")}</textarea>
     <div class="row"><button class="btn" data-fb="${i}" ${sample?"":"disabled"}>Get feedback from Claude</button>${a.done?"":`<button class="btn sun" data-done="${k}">Done ✓</button>`}</div>
     <div class="fb" id="fb_${k}" ${a.fb?"":"hidden"}>${esc(a.fb||"")}</div></div></details>`}).join("")+
-  `<div class="card"><h3>Ask Claude about this module</h3><input type="text" id="ask" placeholder="e.g. How many interviews are enough?"><div class="row"><button class="btn" id="askBtn" ${sample?"":"disabled"}>Ask</button></div><div class="fb" id="askOut" hidden></div></div>`;
+  `<div class="card"><h3>Stuck or unsure?</h3><p class="meta">Talk it through with Claude. It sees this module and what you've written.</p><div class="row"><button class="btn" id="modChat" ${sample?"":"disabled"}>Discuss this module</button><button class="btn ghost" id="modSoc" ${sample?"":"disabled"}>Question my work (Socratic)</button></div></div>`;
 }
 
 function quizView(m){
@@ -199,7 +397,7 @@ function achView(){
 function render(){
   nav();
   const h=location.hash.slice(1)||"home",m=MODULES.find(x=>x.id===h);
-  $("#main").innerHTML=`<button class="btn ghost menu" id="menu" style="margin-bottom:12px">☰ Modules</button>`+(m?moduleView(m):h==="achievements"?achView():home());
+  $("#main").innerHTML=`<button class="btn ghost menu" id="menu" style="margin-bottom:12px">☰ Modules</button>`+(m?moduleView(m):h==="achievements"?achView():h==="decisions"?decisionsView():isDecRoute(h)?decisionView(h):home());
 }
 
 document.addEventListener("click",async e=>{
@@ -223,28 +421,56 @@ document.addEventListener("click",async e=>{
       const a=S.answers[k]||{};a.fb=r.text;S.answers[k]=a;save("answers",k,a,0)}
     catch(err){out.textContent=err.code==="rate_limited"?"Too many requests. Try again in a minute.":"Feedback isn't available right now."}
     t.disabled=false;return}
-  if(t.id==="askBtn"&&m&&sample){const q=$("#ask").value.trim(),out=$("#askOut");if(!q)return;t.disabled=true;out.hidden=false;out.textContent="Thinking…";
-    try{await sample(`You coach a product manager learning "${m.title}" on her product Paradaya (rural property platform in Serbia for diaspora buyers and local agents). Answer in plain language, max 100 words, practical.\n\nQuestion: ${q}`,{modelTier:"quick",cache:false,onText:({text})=>{out.textContent=text}})}
-    catch(err){out.textContent="Claude isn't available here right now."}
-    t.disabled=false}
+  // Decision Room
+  const hid=location.hash.slice(1),d=S.dec[hid];
+  if(t.id==="newDec"){const id="d"+Date.now();S.dec[id]=newDec();save("decisions",id,S.dec[id],0);location.hash=id;return}
+  if(t.dataset.dadd&&d){const l=t.dataset.dadd;d[l].push(l==="options"?{name:"",pros:"",cons:""}:{text:"",conf:50,test:"",status:"untested"});d.at=Date.now();save("decisions",hid,d,0);render();return}
+  if(t.dataset.drm&&d){const [l,i]=t.dataset.drm.split("|");d[l].splice(+i,1);d.at=Date.now();save("decisions",hid,d,0);render();return}
+  if(t.id==="delDec"&&d){if(!t.dataset.sure){t.dataset.sure="1";t.textContent="Click again to delete for good";return}delete S.dec[hid];await delDoc("decisions",hid);location.hash="decisions";return}
+  if(t.dataset.chal&&d){const pe=$("#dPersona");if(pe)C.persona=+pe.value;startChat({mode:t.dataset.chal,decisionId:hid,persona:C.persona,send:P.OPENER});return}
+  if(t.dataset.openchat){openChat(t.dataset.openchat);return}
+  if(t.id==="modChat"&&m){startChat({mode:"general",module:m.id});return}
+  if(t.id==="modSoc"&&m){startChat({mode:"socratic",module:m.id,send:"Question my work in this module."});return}
+  // Chat panel
+  if(t.id==="fab"){openChat(C.id);return}
+  if(t.id==="cClose"){C.open=false;renderChat();return}
+  if(t.id==="cNew"){C.id=null;C.err="";renderChat();focusIn();return}
+  if(t.id==="cSend"){send($("#cIn").value);return}
+  if(t.id==="cStop"){C.ctrl?.abort();return}
 });
-document.addEventListener("input",e=>{const k=e.target.dataset.ans;if(!k)return;const a=S.answers[k]||{};a.text=e.target.value;a.at=Date.now();S.answers[k]=a;flash("Typing…");save("answers",k,a)});
+document.addEventListener("change",e=>{const t=e.target,c=S.chats[C.id],fresh=c&&!c.messages.length;
+  if(t.id==="cMode"){C.mode=t.value;if(fresh)c.mode=t.value;renderChat()}
+  else if(t.id==="cPersona"){C.persona=+t.value;if(fresh)c.persona=+t.value}
+  else if(t.id==="dPersona")C.persona=+t.value;
+  else if(t.id==="cHist"&&t.value)openChat(t.value)});
+document.addEventListener("keydown",e=>{
+  if(e.target.id==="cIn"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(e.target.value)}
+  else if(e.key==="Escape"&&C.open){C.open=false;renderChat()}});
+document.addEventListener("input",e=>{const el=e.target,k=el.dataset.ans;
+  if(k){const a=S.answers[k]||{};a.text=el.value;a.at=Date.now();S.answers[k]=a;flash("Typing…");save("answers",k,a);return}
+  const id=location.hash.slice(1),d=S.dec[id];if(!d)return;
+  if(el.dataset.df){d[el.dataset.df]=el.value;if(el.dataset.df==="title"){const hh=$("#dH");if(hh)hh.textContent=d.title||"New decision"}}
+  else if(el.dataset.dl){const [l,i,f]=el.dataset.dl.split("|");let v=el.value;if(f==="conf")v=Math.max(0,Math.min(100,parseInt(v,10)||0));d[l][+i][f]=v;if(l==="options"&&f==="name"){const sel=$("#dChosen");if(sel)sel.innerHTML=chosenOpts(d)}}
+  else return;
+  d.at=Date.now();flash("Typing…");save("decisions",id,d);const q=$("#dq");if(q)q.innerHTML=qualityHTML(id,d)});
 addEventListener("hashchange",()=>{S.tab="steps";S.qi=0;S.qpick=null;S.qscore=0;$("#nav").classList.remove("open");render();scrollTo(0,0)});
 
-S.answers=local("answers")||{};S.quiz=local("quiz")||{};S.ach=local("ach")||[];
+S.answers=local("answers")||{};S.quiz=local("quiz")||{};S.ach=local("ach")||[];S.chats=local("chats")||{};
+for(const [id,x] of Object.entries(local("decisions")||{}))S.dec[id]=normDec(x);
 render();
 (async()=>{
   try{sample=await claude.use("sample")}catch(e){sample=null}
   try{db=await claude.use("db")}catch(e){db=null}
-  if(!db){render();return}
+  if(!db){render();renderChat();return}
   const tm=setTimeout(()=>{render()},10000);
   try{
-    const [as,qs]=await Promise.all([db.collection("answers").get(),db.collection("quiz").get()]);
+    const [as,qs,ds,cs]=await Promise.all([db.collection("answers").get(),db.collection("quiz").get(),db.collection("decisions").get(),db.collection("chats").get()]);
     as.docs.forEach(d=>S.answers[d.id]=d.data());qs.docs.forEach(d=>S.quiz[d.id]=d.data());
+    ds.docs.forEach(d=>S.dec[d.id]=normDec(d.data()));cs.docs.forEach(d=>{const x=d.data();if(x&&Array.isArray(x.messages))S.chats[d.id]=x});
     S.dbok=true;
     db.collection("achievements").onSnapshot(sn=>{S.ach=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));clearTimeout(tm);if(!document.activeElement||document.activeElement.tagName!=="TEXTAREA"&&document.activeElement.tagName!=="INPUT")render();else nav()},()=>{});
   }catch(e){}
-  clearTimeout(tm);render();
+  clearTimeout(tm);render();renderChat();
 })();
 }
 </script>
