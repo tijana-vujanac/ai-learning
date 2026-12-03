@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paradaya PM Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging study tool; short text, big actions.
+   IDEA: a field notebook for a plot of land: each module is a field you work.
+   PICTURE: the working module itself; small hills band in the sidebar.
+   COLOUR and TYPE: olive dominant, wheat support, sunflower accent; Outfit + DM Sans.
+   LAYOUT: sidebar of modules, one focused column of step cards. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#14170f);--panel:light-dark(#ffffff,#1d2117);--ink:light-dark(#1f2416,#ecebe2);
+--mute:light-dark(#5f6552,#a7ab98);--line:light-dark(#e3e1d6,#2f3526);
+--olive:light-dark(#3d4a24,#2a331a);--wheat:light-dark(#f2e8cc,#2c2a1d);--sun:#e8a317;--sunInk:#2a1e00;--ok:light-dark(#3f7a32,#86c070);--bad:light-dark(#b23a1f,#ec8a6f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:24px}h3{font-size:18px}
+button,textarea,input{font:inherit}
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+nav{background:var(--olive);color:#f4f1e4;padding:20px 14px 28px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .brand{font-family:Outfit;font-weight:700;font-size:20px;padding:0 8px 4px}
+nav .sub{font-size:13px;opacity:.75;padding:0 8px 14px}
+nav svg.hills{width:100%;height:56px;display:block;margin-bottom:10px}
+nav .grp{font-size:13px;opacity:.7;margin:16px 8px 6px}
+nav a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;padding:9px 8px;border-radius:10px;min-height:44px}
+nav a:hover{background:rgba(255,255,255,.08)}nav a.on{background:rgba(255,255,255,.16)}
+nav a.lock{opacity:.5}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:rgba(255,255,255,.12)}
+.dot.done{background:var(--sun);color:var(--sunInk)}
+.bar{height:4px;background:rgba(255,255,255,.15);border-radius:4px;flex:1;max-width:46px}.bar i{display:block;height:100%;background:var(--sun);border-radius:4px}
+main{padding:clamp(20px,4vw,48px) max(4vw,16px) 80px;max-width:900px;width:100%}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.meta{color:var(--mute);font-size:14px;margin-top:6px}
+.tabs{display:flex;gap:6px;margin:18px 0 20px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.why{background:var(--wheat);border:0}
+.why p{margin:.4em 0}.terms{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.term{background:var(--panel);border-radius:10px;padding:6px 10px;font-size:14px}
+.step summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center}
+.step summary::-webkit-details-marker{display:none}
+.chk{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--mute);display:grid;place-items:center;cursor:pointer;background:none;color:var(--sunInk);padding:0}
+.chk.on{background:var(--sun);border-color:var(--sun)}
+.step.isdone h3{color:var(--mute);text-decoration:line-through}
+.min{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.how{margin:12px 0 0 40px}
+.prompt{position:relative;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;white-space:pre-wrap}
+.prompt .lbl{font-size:12px;color:var(--mute);display:block;margin-bottom:4px}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);font-size:16px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font-size:16px;min-height:44px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg);font-weight:600}
+.btn.sun{background:var(--sun);color:var(--sunInk)}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.saved{font-size:13px;color:var(--mute)}
+.fb{background:var(--wheat);border-radius:12px;padding:12px 14px;margin-top:10px;white-space:pre-wrap;font-size:15px}
+.q{font-size:19px;font-weight:600;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:8px;min-height:48px;cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.big{font-family:Outfit;font-size:56px;font-weight:700;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}td.d{white-space:nowrap;color:var(--mute)}
+.banner{background:var(--wheat);border-radius:10px;padding:8px 12px;font-size:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mcard{display:block;text-decoration:none;color:inherit}.mcard .n{color:var(--mute);font-size:13px}
+.menu{display:none}
+@media(max-width:820px){.app{grid-template-columns:1fr}nav{position:static;height:auto;display:none}nav.open{display:block}.menu{display:inline-flex}.how{margin-left:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav"></nav>
+<main id="main"><p>Loading your academy…</p></main>
+</div>
+<script>
+{
+const MODULES=[
+{id:"m01",n:1,group:"Core PM",title:"Discovery",artifact:"One-pager: top 3 problems of diaspora buyers, with real quotes",
+why:["Discovery means finding out what problems users really have, before you build anything.","Most products fail because they solve a problem nobody has. In interviews, PMs are always asked: \"How did you know users needed this?\" After this module you'll have a real answer for Paradaya."],
+terms:[["Assumption","something you believe but haven't proven"],["Synthesis","turning many notes into a few clear themes"],["Opportunity","a user problem worth solving"]],
+steps:[
+{t:"Write your assumptions",min:10,how:"Write 5 things you believe about diaspora buyers and local agents. Example: \"Diaspora buyers don't trust photos alone.\"",ph:"1. \n2. \n3. \n4. \n5. "},
+{t:"Make an interview guide",min:15,how:"Ask Claude for a guide, then paste the final version here.",prompt:"Write a 30-min interview guide for Serbian diaspora people who might buy rural property in Serbia. Test these assumptions: [paste]. Ask about past behaviour, not opinions. No leading questions. Max 10 questions.",ph:"Paste your final interview guide"},
+{t:"Interview 3 people",min:90,how:"2 diaspora people and 1 local agent, 30 min each. Ask permission to record. Get transcripts (Zoom, Meet or Granola).",ph:"Who you talked to, date, and your top 3 notes per person"},
+{t:"Synthesise with AI",min:30,how:"Paste the transcripts into Claude with this prompt. Then check every quote against the transcript, because AI can make up quotes.",prompt:"Here are 3 interview transcripts. List the main problems people described. For each one give: how many people mentioned it, 1–2 exact quotes, and what they do today instead. Mark which of my assumptions were confirmed, rejected or unclear.",ph:"Paste the themes you checked"},
+{t:"Write the one-pager",min:30,how:"Top 3 problems, the evidence for each, what surprised you, what you'll change in Paradaya.",ph:"Problem 1: …\nEvidence: …\n\nProblem 2: …"},
+{t:"Bonus: Claude Code tagging",min:45,how:"Collect 30+ posts from diaspora Facebook groups or forums about buying property back home into a CSV. Ask Claude Code to tag each post by problem and count them.",prompt:"Read posts.csv. Tag each post with the main problem it describes (max 8 tags). Output a table: tag, count, 2 example posts. Save as themes.md.",ph:"Paste the summary table"}],
+done:"You have a one-page \"Top 3 problems of diaspora buyers\" with real quotes.",
+quiz:[
+{q:"Which interview question gives you the most reliable answer?",o:["Would you use an app to buy rural property?","Tell me about the last time you looked at property in Serbia. What did you do?","How much would you pay for this app?","Do you like our idea?"],a:1,e:"Past behaviour is real. Opinions about the future are guesses, and people are polite about your idea."},
+{q:"What is an assumption?",o:["A proven fact about users","Something you believe but haven't proven yet","A feature request","A metric"],a:1,e:"Discovery turns assumptions into evidence, or kills them."},
+{q:"AI summarised your interviews with quotes. What must you do next?",o:["Paste them straight into the deck","Check each quote against the transcript","Ask the AI if it's sure","Nothing, AI doesn't make mistakes with quotes"],a:1,e:"Models can invent plausible quotes. Always verify against the source."},
+{q:"Only 1 of 3 people mentioned a problem, but very strongly. What do you do?",o:["Build a solution right away","Ignore it","Note it as a signal and test it in more interviews","Remove it from your notes"],a:2,e:"One strong signal is worth testing, not building on yet."},
+{q:"What is the main output of discovery?",o:["A list of features","Clear user problems worth solving, with evidence","A finished design","A roadmap with dates"],a:1,e:"Problems first. Features come later."}]},
+{id:"m02",n:2,group:"Core PM",title:"Users & jobs-to-be-done",artifact:"2 personas (buyer, local agent) built from interviews",
+why:["You can't build well for \"everyone\". A persona is a short, evidence-based picture of one type of user.","A job-to-be-done (JTBD) is the progress a person wants to make: \"When [situation], I want to [motivation], so I can [outcome].\" It keeps you focused on the need, not the feature."],
+terms:[["Persona","a type of user, based on real data"],["JTBD","the progress a user wants to make"],["Journey map","the steps a user goes through, with pain points"]],
+steps:[
+{t:"List your user types",min:10,how:"Write every type of person who touches Paradaya. Example: diaspora buyer, local agent, seller, city family looking for a weekend house.",ph:"User type – what they want in one line"},
+{t:"Write 2 JTBD statements",min:20,how:"One for the diaspora buyer, one for the local agent. Use your Module 1 interviews.",prompt:"Using these interview notes, write 3 JTBD statements for [user type] in the format \"When…, I want to…, so I can…\". Use only what people actually said, and show the quote behind each.",ph:"When …, I want to …, so I can …"},
+{t:"Build 2 one-page personas",min:30,how:"Ask Claude to draft them, then delete anything you can't back up with evidence.",prompt:"Create a one-page persona for [user type] from these notes: goals, frustrations, current tools, quote, what would make them trust Paradaya. Mark anything you guessed with (guess).",ph:"Persona 1: …\n\nPersona 2: …"},
+{t:"Map the buyer journey",min:30,how:"From \"first idea of moving\" to \"keys in hand\". For each step: what they do, what they feel, where it hurts.",ph:"1. Idea → feels … → pain: …\n2. Search → …"},
+{t:"Pick your primary user",min:10,how:"Which ONE user does the MVP serve first, and why? Two sentences.",ph:"Primary user: … because …"}],
+done:"You have 2 personas, 2 JTBD statements and a buyer journey map.",
+quiz:[
+{q:"Which is the JTBD format?",o:["As a user I want a button","When …, I want to …, so I can …","Given … when … then …","Persona name, age, job"],a:1,e:"Situation, motivation, outcome."},
+{q:"A good persona is built from…",o:["Your imagination","Demographics only","Real interview and usage data","The CEO's opinion"],a:2,e:"Without evidence a persona is just a story."},
+{q:"Why pick one primary user for the MVP?",o:["It's a rule of Scrum","To focus: you can't serve everyone well at the start","Investors require it","It's not important"],a:1,e:"Focus makes the first version good for someone."},
+{q:"What does a customer journey map show?",o:["The database schema","The steps a user goes through, with feelings and pain points","The marketing budget","The sprint plan"],a:1,e:"It shows where to help most."},
+{q:"Which one is a job, not a feature?",o:["Auction button","Map layer toggle","Feel sure the land is legally clean before I send money","Push notifications"],a:2,e:"Jobs describe the need. Features are one way to meet it."}]},
+{id:"m03",n:3,group:"Core PM",title:"Strategy & positioning",artifact:"1-page Paradaya strategy + pre-mortem",
+why:["Strategy means choosing where to play and how to win, and what you will NOT do.","Positioning says in one sentence why someone should pick Paradaya over the alternatives, including \"doing nothing\" or a Facebook group."],
+terms:[["Positioning","why you, versus the alternatives"],["Bet","a choice you make without full certainty"],["Pre-mortem","imagine it failed, then list why"]],
+steps:[
+{t:"Scan the alternatives",min:30,how:"List 5 things buyers use today instead of Paradaya: property portals, local agents, Facebook groups, family and friends, doing nothing. Open the sources Claude cites.",prompt:"List the main ways Serbian diaspora people find and buy rural property in Serbia today. For each: who uses it, strengths, weaknesses, and a source link.",ph:"Alternative – strength – weakness"},
+{t:"Write your positioning statement",min:15,how:"For [user] who [need], Paradaya is a [category] that [key benefit]. Unlike [alternative], we [difference].",ph:"For … who …, Paradaya is …"},
+{t:"Choose 3 bets and 3 no's",min:20,how:"3 things you'll focus on in the next 6 months, and 3 things you will deliberately NOT do.",ph:"Bets:\n1.\n2.\n3.\nNot doing:\n1.\n2.\n3."},
+{t:"Run a pre-mortem",min:20,how:"Ask Claude to attack your plan. Keep the top 5 risks and a fix for each.",prompt:"It's December 2027 and Paradaya failed. Here's our strategy: [paste]. Give the 5 most likely reasons it failed, ranked, and an early warning sign for each.",ph:"Risk – warning sign – what we'll do"},
+{t:"Write the 1-page strategy",min:30,how:"Combine: target user, problem, positioning, 3 bets, 3 no's, top risks.",ph:"Paste your 1-page strategy"}],
+done:"You have a 1-page strategy with a pre-mortem.",
+quiz:[
+{q:"Strategy is mostly about…",o:["Doing as many features as possible","Making choices, including what not to do","Writing a long document","Copying the biggest competitor"],a:1,e:"Saying no is part of strategy."},
+{q:"What is a pre-mortem?",o:["A review after launch","Imagining the project failed and listing why, before you start","A legal check","A design review"],a:1,e:"It finds risks while they're still cheap to fix."},
+{q:"Do Facebook groups count as a competitor?",o:["No, only apps count","Yes, anything users use today to solve the problem counts","Only if they charge money","Only in the US"],a:1,e:"Your real competition is what people do today."},
+{q:"A good positioning statement names…",o:["Your tech stack","The target user, their need, and how you're different","Your team members","Your prices only"],a:1,e:"User, need, difference."},
+{q:"When you use AI for competitor research, you should…",o:["Trust it completely","Open and check the sources, since facts and prices change","Avoid sources","Use only the first answer"],a:1,e:"Verify before you rely on it."}]},
+{id:"m04",n:4,group:"Core PM",title:"Prioritisation & roadmap",artifact:"Scored backlog + Now / Next / Later roadmap for the MVP",locked:true},
+{id:"m05",n:5,group:"Core PM",title:"PRDs & user stories",artifact:"PRD for auction + escrow, stories with acceptance criteria",locked:true},
+{id:"m06",n:6,group:"Core PM",title:"Metrics & analytics",artifact:"North Star metric, tracking plan, first PostHog dashboard",locked:true},
+{id:"m07",n:7,group:"Core PM",title:"Experiments",artifact:"A/B test plan for onboarding",locked:true},
+{id:"m08",n:8,group:"Core PM",title:"Delivery & stakeholders",artifact:"Sprint plan, release notes, update to agents and investors",locked:true},
+{id:"m09",n:9,group:"AI PM",title:"Prototyping with AI",artifact:"Clickable Lovable prototype tested with 3 users",locked:true},
+{id:"m10",n:10,group:"AI PM",title:"AI basics & prompting",artifact:"Paradaya prompt library (10 tested prompts)",locked:true},
+{id:"m11",n:11,group:"AI PM",title:"Building an AI feature",artifact:"AI listing-description generator + eval set + cost per use",locked:true},
+{id:"m12",n:12,group:"AI PM",title:"Automation & agents",artifact:"n8n workflow: new listing → AI check → notify agent",locked:true},
+{id:"m13",n:13,group:"Get hired",title:"Portfolio & interviews",artifact:"3 case studies + 2 mock interviews",locked:true}];
+
+const S={answers:{},quiz:{},ach:[],tab:"steps",qi:0,qpick:null,qscore:0,dbok:false};
+let db=null,sample=null;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const key=(m,i)=>m.id+"_s"+(i+1);
+const prog=m=>m.locked?0:m.steps.filter((s,i)=>S.answers[key(m,i)]?.done).length/m.steps.length;
+const quizPassed=m=>(S.quiz[m.id]?.best||0)>=4;
+const modDone=m=>!m.locked&&prog(m)===1&&quizPassed(m);
+
+function local(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem("ppa_"+k)||"null");localStorage.setItem("ppa_"+k,JSON.stringify(v))}catch(e){return null}}
+
+const timers={},busy={},queued={};
+function save(col,id,data,delay=700){
+  clearTimeout(timers[col+id]);
+  timers[col+id]=setTimeout(async()=>{
+    if(!db){local(col,col==="answers"?S.answers:S.quiz);flash("Saved on this device");return}
+    if(busy[col+id]){queued[col+id]=data;return}
+    busy[col+id]=true;
+    try{await db.collection(col).doc(id).set(data);flash("Saved")}catch(e){flash("Couldn't save, retrying…");queued[col+id]=data}
+    busy[col+id]=false;
+    if(queued[col+id]){const q=queued[col+id];delete queued[col+id];save(col,id,q,300)}
+  },delay);
+}
+function flash(t){const el=$("#saved");if(el){el.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>el.textContent="",2000)}}
+
+async function addAch(what,skill,proof){
+  const a={date:today(),what,skill,proof:proof||"",at:Date.now(),source:"app"};
+  if(db){try{await db.collection("achievements").doc("a"+a.at).set(a)}catch(e){}}
+  else{S.ach.unshift({id:"a"+a.at,...a});local("ach",S.ach);render()}
+}
+
+function nav(){
+  const cur=location.hash.slice(1)||"home";let g="",h="";
+  for(const m of MODULES){
+    if(m.group!==g){g=m.group;h+=`<div class="grp">${esc(g)}</div>`}
+    const p=prog(m);
+    h+=`<a href="#${m.id}" class="${cur===m.id?"on":""} ${m.locked?"lock":""}"><span class="dot ${modDone(m)?"done":""}">${modDone(m)?"✓":m.n}</span><span style="flex:1">${esc(m.title)}</span>${m.locked?"🔒":`<span class="bar"><i style="width:${p*100}%"></i></span>`}</a>`;
+  }
+  $("#nav").innerHTML=`<a href="#home" class="brand" style="padding:0 8px">Paradaya<br>PM Academy</a><div class="sub">Learn by doing, on your own product</div>
+  <svg class="hills" viewBox="0 0 250 56" preserveAspectRatio="none" aria-hidden="true"><circle cx="196" cy="18" r="10" fill="#e8a317"/><path d="M0 44 Q50 18 105 38 T250 30 V56 H0Z" fill="#5b6b36"/><path d="M0 50 Q70 32 140 48 T250 44 V56 H0Z" fill="#7a8a4a"/><rect x="58" y="30" width="16" height="12" fill="#f2e8cc"/><path d="M55 31 L66 22 L77 31Z" fill="#c4572e"/></svg>
+  <a href="#home" class="${cur==="home"?"on":""}"><span class="dot">⌂</span>Overview</a>
+  <a href="#achievements" class="${cur==="achievements"?"on":""}"><span class="dot">★</span>Achievements <span style="margin-left:auto;opacity:.7">${S.ach.length}</span></a>${h}`;
+}
+
+function home(){
+  const done=MODULES.filter(modDone).length;
+  const next=MODULES.find(m=>!m.locked&&!modDone(m));
+  return `<div class="top"><div><h1>Your PM academy</h1><div class="meta">${done} of ${MODULES.length} modules done · ${S.ach.length} achievements</div></div></div>
+  ${S.dbok?"":`<div class="banner">Your work is saved in this browser only right now. Open this page from claude.ai while signed in to save it to your account.</div>`}
+  ${next?`<a class="card mcard why" href="#${next.id}"><div class="n">Continue</div><h2>${next.n}. ${esc(next.title)}</h2><p>${Math.round(prog(next)*100)}% of steps done${quizPassed(next)?" · quiz passed":""}</p><span class="btn sun">Open module</span></a>`:""}
+  <h3 style="margin:22px 0 10px">All modules</h3>
+  <div class="grid">${MODULES.map(m=>`<a class="card mcard" href="#${m.id}"><div class="n">${esc(m.group)} · ${m.n}</div><h3>${esc(m.title)}</h3><p class="meta">${esc(m.artifact)}</p>${m.locked?`<p class="meta">🔒 Unlocks next: tell Claude "next module"</p>`:`<div class="meta">${Math.round(prog(m)*100)}% ${modDone(m)?"· ✓ done":""}</div>`}</a>`).join("")}</div>`;
+}
+
+function stepsView(m){
+  const firstOpen=m.steps.findIndex((s,i)=>!S.answers[key(m,i)]?.done);
+  return m.steps.map((s,i)=>{
+    const k=key(m,i),a=S.answers[k]||{};
+    return `<details class="card step ${a.done?"isdone":""}" ${i===firstOpen?"open":""} data-k="${k}">
+    <summary><button class="chk ${a.done?"on":""}" data-done="${k}" aria-label="Mark step done">${a.done?"✓":""}</button><h3>${i+1}. ${esc(s.t)}</h3><span class="min">${s.min} min</span></summary>
+    <div class="how"><p>${esc(s.how)}</p>
+    ${s.prompt?`<div class="prompt"><span class="lbl">Prompt</span>${esc(s.prompt)}</div><button class="btn ghost" data-copy="${i}">Copy prompt</button>`:""}
+    <p style="margin:14px 0 6px;font-weight:600">Your work</p>
+    <textarea data-ans="${k}" placeholder="${esc(s.ph||"")}">${esc(a.text||"")}</textarea>
+    <div class="row"><button class="btn" data-fb="${i}" ${sample?"":"disabled"}>Get feedback from Claude</button>${a.done?"":`<button class="btn sun" data-done="${k}">Done ✓</button>`}</div>
+    <div class="fb" id="fb_${k}" ${a.fb?"":"hidden"}>${esc(a.fb||"")}</div></div></details>`}).join("")+
+  `<div class="card"><h3>Ask Claude about this module</h3><input type="text" id="ask" placeholder="e.g. How many interviews are enough?"><div class="row"><button class="btn" id="askBtn" ${sample?"":"disabled"}>Ask</button></div><div class="fb" id="askOut" hidden></div></div>`;
+}
+
+function quizView(m){
+  const qz=m.quiz,i=S.qi;
+  if(i>=qz.length){
+    const pass=S.qscore>=4;
+    return `<div class="card" style="text-align:center"><div class="big">${S.qscore}/${qz.length}</div><p>${pass?"Passed. Nice work.":"Not yet. 4 of 5 passes. Check the explanations and try again."}</p><div class="row" style="justify-content:center"><button class="btn sun" id="qAgain">Try again</button></div><p class="meta">Best score: ${S.quiz[m.id]?.best||0}/${qz.length}</p></div>`}
+  const q=qz[i],p=S.qpick;
+  return `<div class="card"><div class="meta">Question ${i+1} of ${qz.length}</div><div class="q">${esc(q.q)}</div>
+  ${q.o.map((o,j)=>`<button class="opt ${p!==null?(j===q.a?"right":j===p?"wrong":""):""}" data-opt="${j}" ${p!==null?"disabled":""}>${esc(o)}</button>`).join("")}
+  ${p!==null?`<div class="fb"><b>${p===q.a?"Right.":"Not quite."}</b> ${esc(q.e)}</div><div class="row"><button class="btn" id="qNext">${i+1<qz.length?"Next":"See score"}</button></div>`:""}</div>`;
+}
+
+function doneView(m){
+  const p=prog(m),qp=quizPassed(m),c=S.quiz[m.id]?.completed;
+  return `<div class="card"><h3>Done when</h3><p>${esc(m.done)}</p>
+  <p>${p===1?"✓":"○"} All steps done (${Math.round(p*100)}%)<br>${qp?"✓":"○"} Quiz passed (4 of 5)</p>
+  ${c?`<p class="meta">Completed and added to achievements.</p>`:`<p style="font-weight:600;margin-bottom:6px">One line for your CV: what did you produce?</p><input type="text" id="sumIn" placeholder="e.g. Interviewed 3 diaspora buyers and found 3 key problems"><input type="text" id="proofIn" placeholder="Link to proof (optional)" style="margin-top:8px"><div class="row"><button class="btn sun" id="complete" ${p===1&&qp?"":"disabled"}>Complete module</button></div>`}</div>`;
+}
+
+function moduleView(m){
+  if(m.locked)return `<h1>${m.n}. ${esc(m.title)}</h1><div class="card why" style="margin-top:18px"><p>🔒 This module unlocks after the one before it.</p><p>You'll build: <b>${esc(m.artifact)}</b></p><p>When you're ready, tell Claude in chat: <b>next module</b>.</p></div>`;
+  return `<div class="top"><div><div class="meta">${esc(m.group)} · Module ${m.n}</div><h1>${esc(m.title)}</h1><div class="meta">You'll build: ${esc(m.artifact)}</div></div><span class="saved" id="saved"></span></div>
+  <div class="card why"><h3>Why it matters</h3>${m.why.map(p=>`<p>${esc(p)}</p>`).join("")}<div class="terms">${m.terms.map(t=>`<span class="term"><b>${esc(t[0])}</b>: ${esc(t[1])}</span>`).join("")}</div></div>
+  <div class="tabs">${[["steps","Do it"],["quiz","Quiz"],["done","Finish"]].map(t=>`<button data-tab="${t[0]}" class="${S.tab===t[0]?"on":""}">${t[1]}</button>`).join("")}</div>
+  ${S.tab==="steps"?stepsView(m):S.tab==="quiz"?quizView(m):doneView(m)}`;
+}
+
+function achView(){
+  return `<div class="top"><div><h1>Achievements</h1><div class="meta">Newest first. This becomes your CV and case studies.</div></div><button class="btn ghost" id="copyAch">Copy as list</button></div>
+  <div class="card"><h3>Add one</h3><input type="text" id="aWhat" placeholder="What did you do?"><div class="row"><input type="text" id="aSkill" placeholder="Skill" style="flex:1"><input type="text" id="aProof" placeholder="Proof link" style="flex:1"><button class="btn sun" id="aAdd">Add</button></div></div>
+  <div class="card">${S.ach.length?`<table class="stack"><thead><tr><th>Date</th><th>What I did</th><th>Skill</th><th>Proof</th></tr></thead><tbody>${S.ach.map(a=>`<tr><td class="d">${esc(a.date)}</td><td>${esc(a.what)}</td><td>${esc(a.skill)}</td><td>${/^https:\/\//.test(a.proof||"")?`<a href="${esc(a.proof)}">link</a>`:esc(a.proof)}</td></tr>`).join("")}</tbody></table>`:`<p class="meta">Nothing yet. Finish a step and come back.</p>`}</div>`;
+}
+
+function render(){
+  nav();
+  const h=location.hash.slice(1)||"home",m=MODULES.find(x=>x.id===h);
+  $("#main").innerHTML=`<button class="btn ghost menu" id="menu" style="margin-bottom:12px">☰ Modules</button>`+(m?moduleView(m):h==="achievements"?achView():home());
+}
+
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  const m=MODULES.find(x=>x.id===location.hash.slice(1));
+  if(t.id==="menu"){$("#nav").classList.toggle("open");return}
+  if(t.dataset.done){e.preventDefault();const k=t.dataset.done,a=S.answers[k]||{};a.done=!a.done;a.at=Date.now();S.answers[k]=a;save("answers",k,a,0);render();return}
+  if(t.dataset.tab){S.tab=t.dataset.tab;S.qi=0;S.qpick=null;S.qscore=0;render();return}
+  if(t.dataset.copy!==undefined&&m){try{await navigator.clipboard.writeText(m.steps[+t.dataset.copy].prompt);t.textContent="Copied ✓"}catch(err){t.textContent="Select and copy the text above"}return}
+  if(t.dataset.opt!==undefined&&m){S.qpick=+t.dataset.opt;if(S.qpick===m.quiz[S.qi].a)S.qscore++;render();return}
+  if(t.id==="qNext"&&m){S.qi++;S.qpick=null;if(S.qi>=m.quiz.length){const prev=S.quiz[m.id]||{};const best=Math.max(prev.best||0,S.qscore);const firstPass=!(prev.best>=4)&&S.qscore>=4;S.quiz[m.id]={...prev,best,last:S.qscore,at:Date.now()};save("quiz",m.id,S.quiz[m.id],0);if(firstPass)addAch(`Passed Module ${m.n} quiz: ${m.title} (${S.qscore}/5)`,m.title,"")}render();return}
+  if(t.id==="qAgain"){S.qi=0;S.qpick=null;S.qscore=0;render();return}
+  if(t.id==="complete"&&m){const what=$("#sumIn").value.trim()||`Completed Module ${m.n}: ${m.title}`;await addAch(what,m.title,$("#proofIn").value.trim());S.quiz[m.id]={...(S.quiz[m.id]||{}),completed:true};save("quiz",m.id,S.quiz[m.id],0);render();return}
+  if(t.id==="aAdd"){const w=$("#aWhat").value.trim();if(!w)return;await addAch(w,$("#aSkill").value.trim(),$("#aProof").value.trim());return}
+  if(t.id==="copyAch"){const txt=S.ach.map(a=>`- ${a.date}: ${a.what}${a.skill?` (${a.skill})`:""}`).join("\n");try{await navigator.clipboard.writeText(txt);t.textContent="Copied ✓"}catch(err){}return}
+  if(t.dataset.fb!==undefined&&m&&sample){
+    const i=+t.dataset.fb,s=m.steps[i],k=key(m,i),ans=(S.answers[k]?.text||"").trim(),out=$("#fb_"+k);
+    if(!ans){out.hidden=false;out.textContent="Write something first, then ask for feedback.";return}
+    t.disabled=true;out.hidden=false;out.textContent="Thinking…";
+    try{const r=await sample(`You are a senior product manager coaching Tijana, an ex-programmer PM, on her real product Paradaya (a map-first platform for buying rural property in Serbia, aimed at diaspora buyers and local agents). She has ADHD: be short and concrete.\n\nModule: ${m.title}\nTask: ${s.t} — ${s.how}\n\nHer work:\n"""${ans}"""\n\nReply in plain language, max 90 words, in this format:\nGood: one line\nImprove:\n- point 1\n- point 2\nNext: one small action`,{modelTier:"quick",cache:false,onText:({text})=>{out.textContent=text}});
+      const a=S.answers[k]||{};a.fb=r.text;S.answers[k]=a;save("answers",k,a,0)}
+    catch(err){out.textContent=err.code==="rate_limited"?"Too many requests. Try again in a minute.":"Feedback isn't available right now."}
+    t.disabled=false;return}
+  if(t.id==="askBtn"&&m&&sample){const q=$("#ask").value.trim(),out=$("#askOut");if(!q)return;t.disabled=true;out.hidden=false;out.textContent="Thinking…";
+    try{await sample(`You coach a product manager learning "${m.title}" on her product Paradaya (rural property platform in Serbia for diaspora buyers and local agents). Answer in plain language, max 100 words, practical.\n\nQuestion: ${q}`,{modelTier:"quick",cache:false,onText:({text})=>{out.textContent=text}})}
+    catch(err){out.textContent="Claude isn't available here right now."}
+    t.disabled=false}
+});
+document.addEventListener("input",e=>{const k=e.target.dataset.ans;if(!k)return;const a=S.answers[k]||{};a.text=e.target.value;a.at=Date.now();S.answers[k]=a;flash("Typing…");save("answers",k,a)});
+addEventListener("hashchange",()=>{S.tab="steps";S.qi=0;S.qpick=null;S.qscore=0;$("#nav").classList.remove("open");render();scrollTo(0,0)});
+
+S.answers=local("answers")||{};S.quiz=local("quiz")||{};S.ach=local("ach")||[];
+render();
+(async()=>{
+  try{sample=await claude.use("sample")}catch(e){sample=null}
+  try{db=await claude.use("db")}catch(e){db=null}
+  if(!db){render();return}
+  const tm=setTimeout(()=>{render()},10000);
+  try{
+    const [as,qs]=await Promise.all([db.collection("answers").get(),db.collection("quiz").get()]);
+    as.docs.forEach(d=>S.answers[d.id]=d.data());qs.docs.forEach(d=>S.quiz[d.id]=d.data());
+    S.dbok=true;
+    db.collection("achievements").onSnapshot(sn=>{S.ach=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));clearTimeout(tm);if(!document.activeElement||document.activeElement.tagName!=="TEXTAREA"&&document.activeElement.tagName!=="INPUT")render();else nav()},()=>{});
+  }catch(e){}
+  clearTimeout(tm);render();
+})();
+}
+</script>
+</body>
+</html>
