@@ -28,7 +28,7 @@ Each module has:
 
 ## How to run
 
-Open `index.html` in a browser. No build step is needed.
+Open `index.html` in a browser. No build step is needed. Design and app code are in `index.html`, and module content is in `modules.js`.
 
 - **On claude.ai** (the main version): answers sync to my account, Claude can read them, and the "Get feedback" button works.
 - **Locally or on GitHub Pages**: answers are saved in this browser only, and the AI feedback buttons are turned off.
